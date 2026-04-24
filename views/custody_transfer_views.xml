@@ -1,0 +1,105 @@
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_transfer_tree" model="ir.ui.view">
+        <field name="name">custody.transfer.tree</field>
+        <field name="model">hr.custody.stock.transfer</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+                <field name="employee_from_id" />
+                <field name="company_from_id" />
+
+                <!-- NEW: Branch From -->
+                <field name="branch_from_id" />
+
+                <field name="employee_to_id" />
+                <field name="company_to_id" />
+
+                <!-- NEW: Branch To -->
+                <field name="branch_to_id" />
+
+                <field name="product_id" />
+                <field name="quantity" />
+                <field name="state" />
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_transfer_form" model="ir.ui.view">
+        <field name="name">custody.transfer.form</field>
+        <field name="model">hr.custody.stock.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Custody Stock Transfer">
+                <header>
+                    <button name="action_confirm" type="object"
+                        string="Confirm" class="btn-primary"
+                        invisible="state != 'draft'" />
+
+                    <button name="action_transfer" type="object"
+                        string="Transfer" class="btn-success"
+                        invisible="state != 'confirmed'" />
+
+                    <field name="state" widget="statusbar" />
+                </header>
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1" /></h1>
+                    </div>
+
+                    <group>
+                        <group string="Source">
+                            <field name="employee_from_id" />
+                            <field name="company_from_id" readonly="1" />
+
+                            <!-- NEW: Select source branch/warehouse -->
+                            <field name="branch_from_id" />
+
+                            <!-- Auto filled from Branch From stock location -->
+                            <field name="source_location_id" />
+                        </group>
+
+                        <group string="Destination">
+                            <field name="employee_to_id" />
+                            <field name="company_to_id" readonly="1" />
+
+                            <!-- NEW: Select destination branch/warehouse -->
+                            <field name="branch_to_id" />
+
+                            <!-- Auto filled from Branch To stock location -->
+                            <field name="destination_location_id" />
+                        </group>
+                    </group>
+
+                    <group string="Product">
+                        <field name="product_id" />
+                        <field name="quantity" />
+                        <field name="picking_id" readonly="1" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_hr_custody_stock_transfer" model="ir.actions.act_window">
+        <field name="name">Custody Stock Transfers</field>
+        <field name="res_model">hr.custody.stock.transfer</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_hr_custody_root"
+        name="Custody Management"
+        sequence="50" />
+
+    <menuitem id="menu_hr_custody_transfer"
+        name="Stock Transfers"
+        parent="menu_hr_custody_root"
+        action="action_hr_custody_stock_transfer"
+        sequence="10" />
+
+</odoo>
